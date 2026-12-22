@@ -1,0 +1,15 @@
+*
+!LICENSE
+!ATTRIBUTION.md
+!index.html
+!package.json
+!package-lock.json
+!tsconfig.json
+!vite.config.ts
+!nginx.conf
+!src/
+!public/
+!tests/
+!tools/
+public/credits.txt
+**/.DS_Store

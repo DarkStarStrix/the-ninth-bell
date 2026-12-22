@@ -1,0 +1,38 @@
+{
+  "name": "the-ninth-bell",
+  "version": "1.0.0-alpha.1",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "dev": "node tools/credits.mjs && vite",
+    "build": "node tools/credits.mjs && tsc --noEmit && vite build",
+    "build:stream": "node tools/credits.mjs && tsc --noEmit && vite build --mode stream",
+    "preview": "vite preview",
+    "test": "vitest run --maxWorkers 2",
+    "typecheck": "tsc --noEmit",
+    "assets": "node tools/build-assets.mjs",
+    "playtest": "node tools/playtest.mjs"
+  },
+  "dependencies": {
+    "@dimforge/rapier3d-compat": "^0.21.0",
+    "@fontsource/alegreya": "^5.3.1",
+    "@fontsource/alegreya-sans-sc": "^5.3.1",
+    "@fontsource/grenze-gotisch": "^5.3.1",
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "@gltf-transform/core": "^4.5.1",
+    "@gltf-transform/extensions": "^4.5.1",
+    "@gltf-transform/functions": "^4.5.1",
+    "@iconify-json/game-icons": "^1.2.4",
+    "@types/node": "^26.6.12",
+    "@types/three": "^0.188.0",
+    "playwright-core": "^1.66.1",
+    "sharp": "^0.35.6",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.5",
+    "vitest": "^5.1.2"
+  },
+  "description": "A single-player action RPG in the browser. Find the missing bell-ringer and master four blades."
+}

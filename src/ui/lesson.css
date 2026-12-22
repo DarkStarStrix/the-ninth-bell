@@ -1,0 +1,14 @@
+/* Pell's lessons: one line, low on the screen, clear of the enemy, its bar and the finishing prompt. */
+.hud .lesson { position: absolute; left: 50%; bottom: 184px; transform: translateX(-50%); display: none; flex-direction: column; align-items: center; gap: 5px; white-space: nowrap; } .hud .lesson.on { display: flex; } .hud .lesson.calm { bottom: 132px; }
+.hud .lesson .line { display: flex; align-items: center; gap: 14px; padding: 5px 30px; background: linear-gradient(90deg, #0c0a1200, #0c0a12d8 8%, #0c0a12d8 92%, #0c0a1200); font-size: 18px; line-height: 26px; } .hud .lesson small { font: 14px/1 var(--caps); color: var(--dim); }
+.hud .lesson .key { min-width: 21px; height: 21px; padding: 0 5px; margin: 0 3px; font-size: 13px; } .hud .lesson .note { color: #ffc79a; } .hud .lesson .done { color: var(--verd); }
+.hud .lesson .ft { font: 14px/1 var(--caps); color: var(--dim); } .hud .lesson .say { margin: 0; padding: 3px 26px; font-size: 16.5px; line-height: 1.35; font-style: italic; color: #e6d9b8; text-shadow: 0 1px 4px #000; background: linear-gradient(90deg, #0c0a1200, #0c0a12a0 12%, #0c0a12a0 88%, #0c0a1200); } .hud .lesson .say b { font: 14px/1 var(--caps); color: var(--bronze-hi); margin-right: 9px; }
+.hud.talk .lesson, .hud.cmdd .lesson { display: none; }
+@media (max-width: 1100px) { .hud .lesson .line { font-size: 16px; gap: 9px; } .hud .lesson .say { white-space: normal; max-width: 80vw; text-align: center; } }
+.hud .spoken { position: absolute; left: 50%; bottom: 184px; transform: translateX(-50%); padding: 5px 30px; white-space: nowrap; font-size: 19px; line-height: 26px; background: linear-gradient(90deg, #0c0a1200, #0c0a12d0 10%, #0c0a12d0 90%, #0c0a1200); opacity: 0; transition: opacity .3s; } .hud .spoken.on { opacity: 1; } .hud.cmdd .spoken { opacity: 0; }
+/* The help page. */
+.help { width: min(1080px, 92vw); } .help h1 { font-size: 56px; margin-bottom: 6px; } .help > p { margin: 0 auto 14px; max-width: none; } .help > .btn { margin-top: 16px; }
+.hcols { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 40px; max-height: 60vh; overflow-y: auto; text-align: left; padding-right: 14px; } .hcols h3 { margin: 10px 0 8px; font: 500 26px/1 var(--disp); color: var(--bronze-hi); }
+.hl { padding: 9px 0 11px; border-top: 1px solid #b98a4930; } .hl h5 { margin: 0 0 3px; font: 18px/1.2 var(--caps); color: var(--bone); } .hl h5 small { margin-left: 10px; font: 14px var(--caps); color: var(--verd); } .hl p { margin: 0; font-size: 16.5px; line-height: 1.5; } .hl .key { min-width: 20px; height: 20px; padding: 0 5px; margin: 0 2px; font-size: 13px; } .hl .btn { margin-top: 7px; padding: 3px 14px; font-size: 15px; }
+.hmarks { display: grid; grid-template-columns: 34px 120px 1fr; gap: 5px 10px; font-size: 16.5px; line-height: 1.35; margin-bottom: 14px; } .hmarks b { color: #ff9f86; font-size: 19px; }
+@media (max-width: 900px) { .hcols { grid-template-columns: 1fr; } }

@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>The Ninth Bell · Field guide</title>
+<style>
+:root { --ink:#172c36; --muted:#4f5d5c; --bronze:#88401f; --rule:#cfc4ab; --paper:#f8f4e9; }
+* { box-sizing:border-box }
+body { margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 Georgia,"Times New Roman",serif;border-top:5px solid var(--ink) }
+header,main,footer { margin:auto;width:min(1110px,91%); }
+header,nav,.links,.mark,footer { display:flex;align-items:center;gap:1rem;flex-wrap:wrap }
+header,footer { justify-content:space-between;border-bottom:1px solid var(--ink);padding:18px 0;gap:10px }
+.mark,nav,.overline,.links,kbd,dt,figcaption,footer,small { font:normal 14px/1.5 system-ui,sans-serif }
+.mark,.overline { font-size:12px;font-weight:720;text-transform:uppercase;letter-spacing:.15em }
+.mark { gap:.65rem }
+.overline { color:var(--bronze);margin-bottom:10px }
+svg { width:27px;height:31px;color:var(--bronze) }
+a { color:inherit;text-underline-offset:4px }
+a:hover { color:var(--bronze) }
+a:focus-visible,summary:focus-visible { outline:3px solid #9c5d1a;outline-offset:5px }
+h1,h2,h3,p,figure { margin:0 }
+h1,h2,h3 { font-weight:400;text-wrap:balance }
+h1 { font-size:clamp(44px,5.5vw,73px);line-height:.99;letter-spacing:-.045em;margin:0 0 19px }
+h2 { font-size:clamp(30px,3.2vw,42px);line-height:1.1;letter-spacing:-.03em;margin-bottom:19px }
+h3 { font-size:23px;line-height:1.2;margin:18px 0 9px }
+p+p { margin-top:11px }
+small,figcaption,footer { color:var(--muted);font-size:13px }
+small { display:block }
+section { padding:36px 0;border-bottom:1px solid var(--rule);scroll-margin-top:10px }
+.split { display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,68px) }
+.intro { align-items:center;grid-template-columns:1fr 1.12fr }
+.links { margin:21px 0 10px;gap:10px }
+.links a { font-weight:640;text-decoration:none;border:1px solid var(--ink);padding:11px 17px }
+.links a:first-child { background:var(--ink);color:var(--paper) }
+.links a:hover { background:#7d391d;color:white;border-color:#7d391d }
+img { display:block;width:100%;height:auto;border:1px solid #172c3644 }
+figcaption { margin-top:8px }
+dl { margin:0 }
+dl>div { display:grid;grid-template-columns:1fr minmax(112px,38%);align-items:center;gap:10px;border-top:1px solid var(--rule);padding:9px 0 }
+dt { font-size:15px }
+dd { text-align:right;margin:0 }
+kbd { display:inline-block;padding:1px 6px;font-size:13px;min-width:24px;text-align:center;border:1px solid #c1b699;border-radius:4px;background:#fffefa;box-shadow:0 2px 0 #dfd7be;font-weight:570;color:#273437 }
+details { margin:20px 0 0;border-top:1px solid var(--rule);padding:14px 0 0 }
+summary { color:var(--bronze);font-weight:700;cursor:pointer }
+details p { margin-top:12px }
+aside { border-left:3px solid #aa7541;padding:2px 0 2px 17px;margin:22px 0 0 }
+footer { border:0;margin-bottom:15px }
+@media (max-width:800px) {
+ .split { grid-template-columns:1fr;gap:28px }
+ body { font-size:16px }
+ .mark,nav { width:100% } nav { gap:18px }
+ header { padding:13px 0 }
+ section { padding:27px 0 }
+}
+@media (max-width:410px) {
+ .links { display:grid }
+ .links a { text-align:center }
+ dt { font-size:14px }
+}
+@media print {
+ nav,.links,figure,footer { display:none }
+ body { font-size:12pt;background:white;border:0 }
+ section { padding:16px 0;break-inside:avoid }
+ .split { display:block } .split>div+div { margin-top:18px }
+}
+</style>
+</head>
+<body>
+<header id="top">
+  <div class="mark">
+    <svg viewBox="0 0 34 38" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M14 7V4a3 3 0 0 1 6 0v3M4 30h26c-4-4-4-8-4-14a9 9 0 0 0-18 0c0 6 0 10-4 14ZM8 25h18M14 33q3 6 6 0M12 18q0-5 3-6"/></svg>
+    The Ninth Bell · Field guide
+  </div>
+  <nav aria-label="Guide"><a href="#keys">Controls</a><a href="#vale">The Vale</a><a href="four-fangs.html">Dragon field notes</a></nav>
+</header>
+<main>
+<section class="split intro">
+  <div>
+    <div class="overline">The first morning</div>
+    <h1>Follow the road to Wrenhollow</h1>
+    <p>Take Pell’s lesson at the overlook, then follow the gold marker to Maud on the village green. Choose <b>Tale</b> for a gentler first fight.</p>
+    <div class="links"><a href="./">Play The Ninth Bell</a><a href="./?cool">Low power</a></div>
+    <small>Your browser draws the game. Low power uses Low graphics and caps the game at 30 frames per second.</small>
+  </div>
+  <figure><img src="assets/field/road.jpg" width="800" height="500" alt="Alaric looks down the road from the overlook towards the village and the gold objective marker."><figcaption>The gold diamond points to the next objective. Open the journal with J for details.</figcaption></figure>
+</section>
+<section id="keys">
+  <div class="overline">Keyboard and mouse</div>
+  <h2>Controls at a glance</h2>
+  <div class="split">
+    <dl>
+      <div><dt>Move or sprint</dt><dd><kbd>WASD</kbd> <kbd>Shift</kbd></dd></div>
+      <div><dt>Talk, open or execute</dt><dd><kbd>E</kbd></dd></div>
+      <div><dt>Jump or surface</dt><dd><kbd>Space</kbd></dd></div>
+      <div><dt>Dive and release to glide</dt><dd>Hold <kbd>O</kbd></dd></div>
+      <div><dt>Draw or sheathe the sword</dt><dd><kbd>Backquote</kbd></dd></div>
+      <div><dt>Heal with a draught</dt><dd><kbd>R</kbd></dd></div>
+      <div><dt>Inventory, Bonds, journal, map</dt><dd><kbd>I</kbd> <kbd>K</kbd> <kbd>J</kbd> <kbd>M</kbd></dd></div>
+    </dl>
+    <dl>
+      <div><dt>Strike or hold for a heavy cut</dt><dd>Left click</dd></div>
+      <div><dt>Block or time a deflection</dt><dd>Right click</dd></div>
+      <div><dt>Dodge or lock on</dt><dd><kbd>Ctrl</kbd> <kbd>Q</kbd></dd></div>
+      <div><dt>Choose a blade or cycle</dt><dd><kbd>1–4</kbd> <kbd>Tab</kbd></dd></div>
+      <div><dt>Fire, ice, wind, thunder</dt><dd><kbd>Z</kbd> <kbd>X</kbd> <kbd>V</kbd> <kbd>B</kbd></dd></div>
+      <div><dt>Dispel or cancel a chant</dt><dd><kbd>U</kbd></dd></div>
+      <div><dt>Commands, suggested art, last art</dt><dd><kbd>F</kbd> <kbd>T</kbd> <kbd>Y</kbd></dd></div>
+    </dl>
+  </div>
+  <aside>Click the game to capture the mouse. On a US keyboard, Backquote sits below Esc. You can change bindings in Controls. Nearby enemy drops collect automatically unless you switch this off in Settings. Use E for chests, plants and ore.</aside>
+</section>
+<section class="split" id="vale">
+  <div>
+    <div class="overline">The Vale</div>
+    <h2>A teacher for each style</h2>
+    <p>Start with the wolves at the open entrance to the sheepfold, east of the village. Ring the village bell and listen for your sword.</p>
+    <p>Side quests unlock teachers. Help Oswin if you like to guard or Ansgar if you prefer a timed deflection. Open <b>K → Bonds</b> outside combat and choose one. Your teacher’s bonus grows as you practise.</p>
+    <p>Spend Dragon Points on the Scroll. Clear a page at a bell you’ve rung to recover its points and Seal.</p>
+    <details><summary>Where to find the Four Fangs</summary>
+      <p><b>Wind.</b> Sound the chimes from one bar to four. Beyond the Rootvault Warden, climb to the High Boughs and jump the wind rings.</p>
+      <p><b>Thunder.</b> Pass the mine guardian in Deepdelve. Move across the line of lightning.</p>
+      <p><b>Ice.</b> Settle matters with Marl. Descend from the Drowned Chapel into the Choir. Sound the west pipe before the east. Look for a gap in the falling ice.</p>
+      <p><b>Fire.</b> Take the lift from the Keep courtyard. Vent the west furnace and cool the east mould. Watch for an open lane through the flames.</p>
+      <p>After all four, face Edric and hear Idony out. At the dais in the Belfry, use the Fangs to call Kinryū.</p>
+    </details>
+    <details><summary>Trials, upgrades and Second Journey</summary>
+      <p>Return to a defeated dragon’s crystal for Bronze, Silver and Gold rematches. Earn a Seal on the first clear of each rank. Gold rematches record your fastest win.</p>
+      <p>At Oswin’s forge, buy only the missing ore, then choose Sharpen. Keep a free Seal for +6 and another for +9. Choose tempers at +7 and +10.</p>
+      <p>After the ending, leave a manual slot empty. Choose Second Journey in the pause menu to archive the ending and start over with your training and gear. Quests and bonds begin again.</p>
+    </details>
+  </div>
+  <figure><img loading="lazy" src="assets/field/sedgewing.jpg" width="800" height="500" alt="Sedgewing rears above the swordsman in the green chamber of the High Boughs."><figcaption>Sedgewing, the Wind Dragon. Look for the pause after a landing.</figcaption></figure>
+</section>
+<section class="split" id="ferry">
+  <div>
+    <div class="overline">Below the surface</div>
+    <h2>A light at the ferry</h2>
+    <p>Swim out to the red float between the jetty and the chapel. Hold O to dive, release to glide and hold Space to surface. Follow the rope down to the old skiff.</p>
+    <h3>Keeping your place</h3>
+    <p>Press F5 for a rolling autosave. Use Esc and choose Save game for a manual slot. Return with the same browser profile and address. Clearing site data erases your saves.</p>
+  </div>
+  <figure><img loading="lazy" src="assets/field/skiff.jpg" width="800" height="500" alt="The swordsman swims through reeds to a sunken chest beside the line of a buoy."><figcaption>Back in the Vale, look for the red float between the ferry and the chapel. Follow its line down to the sunken skiff.</figcaption></figure>
+</section>
+</main>
+<footer><span>The Ninth Bell · <a href="credits.txt">Credits and licences</a></span><a href="#top">Back to the top ↑</a></footer>
+</body>
+</html>

@@ -1,0 +1,44 @@
+import { Actor, type Hit } from './Actor';
+import type { Ctx } from '../core/Ctx';
+import type { BodySpec } from '../animation/CharacterModel';
+import { MANNERISMS, cadence } from '../animation/Animator';
+import { clamp, dist2 } from '../core/math';
+import * as THREE from 'three';
+import { canine } from './Enemy';
+/** How each of them stands when nobody is asking anything, and the hands they talk with. */
+const MANNER: Record<string, { rest: string; talk: string[] }> = {
+  maud: { rest: 'Rest_Fold', talk: ['Talk_Count', 'Talk_Open', 'Talk_Point'] }, oswin: { rest: 'Idle_B', talk: ['Talk_Shrug', 'Talk_Open'] }, bettany: { rest: 'Rest_Hips', talk: ['Talk_Open', 'Talk_Count', 'Talk_Shrug'] }, hob: { rest: 'Idle_B', talk: ['Talk_Open', 'Talk_Shrug'] }, ysolt: { rest: 'Rest_Clasp', talk: ['Talk_Heart', 'Talk_Open'] }, corin: { rest: 'Idle', talk: ['Talk_Shrug', 'Talk_Open'] },
+  pell: { rest: 'Rest_Fidget', talk: ['Talk_Point', 'Talk_Count', 'Cheer'] }, ansgar: { rest: 'Rest_Behind', talk: ['Talk_Shrug', 'Talk_Point'] }, wilmot: { rest: 'Habit_Dig', talk: ['Talk_Heart', 'Talk_Count'] }, marl: { rest: 'Idle', talk: ['Talk_Shrug', 'Talk_Open'] },
+  Tam: { rest: 'Rest_Clasp', talk: ['Talk_Heart'] }, Orla: { rest: 'Rest_Hips', talk: ['Talk_Point'] }, Dunstan: { rest: 'Rest_Fold', talk: ['Talk_Count'] },
+};
+/** Villager with a day and night post, an optional stroll, and awareness of the player. */
+export class NPC extends Actor {
+  talking = false; private path: [number, number][] | null = null; private wait = 2; private leg = 0; private pose = 'Idle'; private night = false; private stuck = 0; /** Post cannot be walked to (behind a door): slip there once nobody is near. */ private move2 = false; hidden = false;
+  constructor(ctx: Ctx, readonly id: string, readonly name: string, body: BodySpec, scale: number, private o: { day: [number, number, number, string]; night: [number, number, number, string]; walk?: [number, number][]; hold?: string; zone?: string; ground?: (x: number, z: number) => number }) { super(ctx, 0.34, 1.7 * scale); this.manner = MANNER[id] ?? MANNER[name] ?? { rest: 'Idle', talk: ['Talk_Open', 'Talk_Shrug'] }; this.build(body, scale * 0.96); this.headY = 1.95 * scale; if (o.hold) this.model!.hold('r', o.hold); this.place(ctx.save.world.hours); }
+  /** Keeps this person standing at a spot, facing the player; `null` lets them walk home again. */ hold(at: [number, number] | null) { if (at) { this.held = true; this.path = null; this.setPose('Idle'); this.teleport(at[0], this.floor(at[0], at[1]), at[1], Math.atan2(this.ctx.player.x - at[0], this.ctx.player.z - at[1])); } else if (this.held) { this.held = false; this.night = !this.night; } } private held = false;
+  private manner: { rest: string; talk: string[] }; private said = 0; private eye = new THREE.Vector3();
+  get zone() { return this.o.zone ?? 'vale'; }
+  private isNight(h: number) { return h < 6.8 || h > 20; }
+  /** Stand somewhere else from now on, day and night, on a floor already measured. */
+  post(zone: string, x: number, y: number, z: number, yaw: number, pose = 'Idle') { const at: [number, number, number, string] = [x, z, yaw, pose]; this.o = { day: at, night: at, zone, ground: () => y }; this.path = null; this.move2 = false; this.setPose(pose); this.teleport(x, y, z, yaw); }
+  /** Taken out of their day for a scene. Call what it returns to put them back exactly as they were. */
+  borrow() { const { o, x, y, z, yaw, pose, path } = this; return () => { this.o = o; this.teleport(x, y, z, yaw); this.setPose(pose); this.path = path; }; }
+  place(h: number) { this.night = this.isNight(h); const [x, z, y, p] = this.night ? this.o.night : this.o.day; this.teleport(x, this.floor(x, z), z, y); this.setPose(p); this.path = null; }
+  private floor(x: number, z: number) { if (this.o.ground) return this.o.ground(x, z); const g = this.ctx.phys.groundAt(x, z), d = this.ctx.phys.ray(x, g + 1.6, z, 0, -1, 0, 1.8); return Math.max(g, g + 1.6 - d); }
+  private setPose(p: string) { if (this.pose === p) return; this.pose = p; this.anim!.clear(); if (p !== 'Idle') this.anim!.play(p, { loop: true, fade: 0.3 }); }
+  update(dt: number, hours: number) {
+    this.beginStep(); const p = this.ctx.player, d = this.distTo(p); if (this.held) { this.faceTo(p.x, p.z, 5, dt); this.step(0, 0, dt); this.anim!.loco({ Idle: 1 }, 0); return; } if (d > 95) { if (this.isNight(hours) !== this.night) this.place(hours); return; } const n = this.isNight(hours); if (n !== this.night) { this.night = n; const t = n ? this.o.night : this.o.day; this.setPose('Idle'); this.path = this.ctx.world.navFor(this.x).path(this.x, this.z, t[0], t[1], 2500); const end = this.path?.[this.path.length - 1]; this.move2 = !end || dist2(end[0], end[1], t[0], t[1]) > 2.5; } if (this.move2 && d > 24) { this.move2 = false; this.place(hours); } let vx = 0, vz = 0; const post = this.night ? this.o.night : this.o.day;
+    if (this.talking) this.faceTo(p.x, p.z, 7, dt); else if (this.path?.length) { const [tx, tz] = this.path[0]; if (dist2(tx, tz, this.x, this.z) < 0.6) { this.path.shift(); this.stuck = 0; if (!this.path.length && !(this.o.walk && !this.night)) { this.yaw = post[2]; this.setPose(post[3]); this.wait = 6; } } else if (d > 1.7 || Math.cos(Math.atan2(tx - this.x, tz - this.z) - Math.atan2(p.x - this.x, p.z - this.z)) < 0) { this.faceTo(tx, tz, 6, dt); vx = Math.sin(this.yaw) * 1.45; vz = Math.cos(this.yaw) * 1.45; this.stuck += dt; if (this.stuck > 14) { this.stuck = 0; this.path = null; this.teleport(post[0], this.floor(post[0], post[1]), post[1], post[2]); } } } else { this.wait -= dt; if (this.pose === 'Idle' && d < 4.5) this.faceTo(p.x, p.z, 3.5, dt); else if (!this.o.walk || this.night) this.turn(post[2], 2, dt); if (this.o.walk && !this.night && this.wait < 0 && d > 3) { this.leg = (this.leg + 1) % this.o.walk.length; const w = this.o.walk[this.leg]; this.path = this.ctx.world.navFor(this.x).path(this.x, this.z, w[0], w[1], 1500); this.wait = 3 + Math.random() * 6; } }
+    if (d < 60 || vx || vz) this.step(vx, vz, dt); const v = Math.hypot(this.x - this.prev.x, this.z - this.prev.z) / dt, w = clamp(v / 1.1), rest = !MANNERISMS || (this.talking && this.manner.rest.startsWith('Habit')) ? 'Idle' : this.manner.rest, L = this.model!.living!; this.anim!.loco({ [rest]: 1 - w, Walking_A: w }, cadence({ Walking_A: 1 }, v, this.model!.scale), rest); L.near = d < 30; L.look = !p.dead && (this.talking || d < 6) ? this.eye.set(p.x, p.y + 1.5, p.z) : null;
+    // Hands join in while they speak: soon after the first word, then now and again.
+    if (MANNERISMS && this.talking && (this.said -= dt) < 0) { this.said = 2.6 + Math.random() * 2.2; const T = this.manner.talk; this.anim!.play(T[Math.floor(Math.random() * T.length)], { upper: true, fade: 0.25, out: 0.35 }); } else if (!this.talking) this.said = 0.3;
+  }
+  takeHit(_h: Hit) { return false; }
+  render(a: number, dt: number) { const d = this.distTo(this.ctx.player); this.root.visible = d < 95 && !this.hidden; if (this.root.visible) super.render(a, dt); if (this.model!.spec.ghost) this.model!.root.position.y = 0.12 + Math.sin(this.ctx.time * 1.4) * 0.07; }
+}
+/** Foxes that wander the woods and bolt when approached. */
+export class Wildlife {
+  private list: { d: ReturnType<typeof canine>; x: number; z: number; yaw: number; v: number; t: number }[] = [];
+  constructor(private ctx: Ctx) { for (const [x, z] of [[-30, 60], [120, 20], [150, 130], [-60, 140], [90, 130], [200, 60], [-200, 110], [60, 20]]) { const d = canine(ctx, 'fox'); d.g.position.set(x, 0, z); ctx.world.scene.add(d.g); this.list.push({ d, x, z, yaw: Math.random() * 6, v: 0, t: Math.random() * 5 }); } }
+  update(dt: number) { const p = this.ctx.player, out = this.ctx.world.zone === 'vale'; for (const f of this.list) { const d = dist2(f.x, f.z, p.x, p.z), g = f.d.g; g.visible = out && d < 90; if (!g.visible) continue; f.t -= dt; let want = f.v; if (d < 9) { f.yaw = Math.atan2(f.x - p.x, f.z - p.z) + Math.sin(this.ctx.time * 2) * 0.4; want = 7; f.t = 2; } else if (f.t < 0) { f.t = 3 + Math.random() * 6; want = Math.random() < 0.45 ? 0 : 1.3; f.yaw += (Math.random() - 0.5) * 2.4; } f.v = want; const nx = f.x + Math.sin(f.yaw) * f.v * dt, nz = f.z + Math.cos(f.yaw) * f.v * dt; if (this.ctx.world.nav.blocked(nx, nz)) f.yaw += 1.9; else { f.x = nx; f.z = nz; } const y = this.ctx.phys.groundAt(f.x, f.z), n = this.ctx.world.gen.normal(f.x, f.z), q = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), new THREE.Vector3(...n)).multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), f.yaw)); g.position.set(f.x, y, f.z); g.quaternion.slerp(q, Math.min(1, dt * 9)); const run = clamp((f.v - 2) / 3), walk = clamp(f.v) * (1 - run); f.d.act.Run.setEffectiveWeight(run); f.d.act.Walk.setEffectiveWeight(walk); f.d.act.Survey.setEffectiveWeight(1 - run - walk); f.d.mixer.update(dt); } }
+}

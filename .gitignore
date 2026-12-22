@@ -1,0 +1,11 @@
+node_modules/
+dist/
+dist-*/
+public/credits.txt
+.cache/
+.env
+.env.*
+*.log
+.DS_Store
+playwright-report/
+test-results/

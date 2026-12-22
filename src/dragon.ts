@@ -1,0 +1,15 @@
+import * as THREE from 'three';
+import { G } from './rendering/Uniforms'; import { Pipeline } from './rendering/Pipeline'; import { QUALITY } from './core/Settings';
+import { Skin } from './entities/dragon/Skin'; import { Spine } from './entities/dragon/spine';
+/** Development page for looking at the golden dragon without playing: dragon.html. Not part of the production build. */
+const cv = document.getElementById('view') as HTMLCanvasElement, sc = new THREE.Scene(), cam = new THREE.PerspectiveCamera(50, innerWidth / innerHeight, 0.1, 900); cam.layers.enable(1); sc.fog = new THREE.Fog(0x9fb0c4, 1, 900); G.fogA.set([0.0005, 0.03, 4, 0]);
+sc.background = new THREE.Color(0x7088a8); const hemi = new THREE.HemisphereLight(0xb4c4e0, 0x6b5c44, 1.3), sun = new THREE.DirectionalLight(0xffe0b0, 3.2); sun.position.set(14, 24, -16); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); const q = sun.shadow.camera; q.left = q.bottom = -30; q.right = q.top = 30; q.far = 90; sun.shadow.bias = -0.0005; sun.shadow.normalBias = 0.05; sc.add(hemi, sun);
+const floor = new THREE.Mesh(new THREE.CylinderGeometry(18, 17, 3, 64), new THREE.MeshStandardMaterial({ color: 0x77706a, roughness: 0.95 })); floor.position.y = -1.5; floor.receiveShadow = true; const man = new THREE.Mesh(new THREE.CapsuleGeometry(0.35, 1.1, 6, 12), new THREE.MeshStandardMaterial({ color: 0x9a2a2a })); man.position.set(0, 0.9, -4); man.castShadow = true; sc.add(floor, man);
+const S = new Spine((x, z) => (Math.hypot(x, z) < 18 ? 0 : -60)), D = new Skin(); sc.add(D.group); const pipe = new Pipeline(cv); pipe.setQuality(QUALITY.high);
+const V = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z), H = Spine.STAND;
+/** Body draped along the rim, shoulders brought in to face the middle. */
+const station = () => { const P: THREE.Vector3[] = []; for (let a = 2.6; a > 0.45; a -= 0.24) P.push(V(Math.sin(a) * 15.6, H, Math.cos(a) * 15.6)); P.push(V(4.5, H, 12.6), V(1.6, H, 10.6), V(0, H, 8.2), V(0, H, 6.9)); S.path.lay(P); S.s = S.path.end; S.v = 0; const w = S.want; w.neck = 1; w.head.set(0, 3.6, 0.6); w.look.set(0, 1, -5); w.fly = w.tailFree = w.sag = w.jaw = 0; w.feet = [null, null, null, null]; S.settle(); };
+const fly = () => { const P: THREE.Vector3[] = []; for (let i = 0; i < 40; i++) { const a = i * 0.32; P.push(V(Math.cos(a) * 11, 6 + Math.sin(i * 0.5) * 2.4, Math.sin(a) * 11)); } S.path.lay(P); S.s = 62; S.v = 0; S.want.neck = 0; S.want.fly = 1; S.settle(); };
+station(); let run = true; const tick = (dt: number) => { S.update(dt); D.draw(S.now, S, dt); }, draw = () => pipe.render(sc, cam);
+Object.assign(window, { THREE, S, D, sc, cam, pipe, V, man, sun, hemi, station, fly, G, stop: () => (run = false), go: (t: number) => { for (let i = 0; i < t * 60; i++) tick(1 / 60); draw(); }, look: (x: number, y: number, z: number, a: number, b: number, c: number, fov = 50) => { cam.position.set(x, y, z); cam.lookAt(a, b, c); cam.fov = fov; cam.updateProjectionMatrix(); draw(); }, ready: true });
+const loop = () => { if (run) { tick(1 / 60); draw(); } requestAnimationFrame(loop); }; cam.position.set(9, 4, -8); cam.lookAt(0, 3, 4); loop();
