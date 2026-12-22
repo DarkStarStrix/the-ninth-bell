@@ -1,0 +1,28 @@
+THE NINTH BELL  /  DRAGON ARMS
+Public playtest 1.0.0-alpha.1
+
+Extract the entire ZIP first. Keep index.html and assets together.
+The game needs an HTTP server. Opening index.html as a file will fail.
+
+On macOS or Linux with Python 3, open a terminal in this folder and run
+
+    python3 -m http.server 8080 --bind 127.0.0.1
+
+On Windows with the Python launcher, open PowerShell in this folder and run
+
+    py -3 -m http.server 8080 --bind 127.0.0.1
+
+Open http://127.0.0.1:8080/ in a desktop browser with WebGL 2.
+For less heat, use http://127.0.0.1:8080/?cool
+For the field guide, use http://127.0.0.1:8080/guide.html
+
+Press Ctrl+C in the terminal to quit the server. Save first with Esc.
+Use the same browser profile and address next time to keep your saves.
+
+To host for others, upload the entire extracted site to a static web host.
+Players use their own computers for graphics and have independent saves.
+
+Hosting and support
+https://github.com/DarkStarStrix/the-ninth-bell
+
+Credits and licences are in credits.txt.
