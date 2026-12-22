@@ -1,12 +1,14 @@
 # The Ninth Bell · Dragon Arms
 
+**[Play in your browser](https://darkstarstrix.github.io/the-ninth-bell/)** · [Low power · 30 FPS](https://darkstarstrix.github.io/the-ninth-bell/?cool) · [Read the field guide](https://darkstarstrix.github.io/the-ninth-bell/guide.html)
+
 **An action RPG for one player in a desktop browser.** The bells keep the dead at rest. This morning every bell in the Vale is silent. Take four blades down the road to Wrenhollow and find the missing bell-ringer.
 
 [Download the playable ZIP](https://github.com/DarkStarStrix/the-ninth-bell/releases/download/v1.0.0-alpha.1/the-ninth-bell-web.zip) · [Hosting guide](docs/HOSTING.md) · [Report a playtest](https://github.com/DarkStarStrix/the-ninth-bell/issues/new?template=playtest.md)
 
 ![Alaric at the overlook above Wrenhollow. A gold marker leads to the village.](public/assets/field/road.jpg)
 
-## Play in a few minutes
+## Host your own copy
 
 You need a desktop browser with WebGL 2 and hardware acceleration, a keyboard and a mouse. The game runs on your device. A self-hosted copy needs only a static file server. There are no accounts or GPU rentals.
 
@@ -20,7 +22,7 @@ python3 -m http.server 8080 --bind 127.0.0.1
 
 Open [the game](http://127.0.0.1:8080/), [low-power mode](http://127.0.0.1:8080/?cool) or [the illustrated field guide](http://127.0.0.1:8080/guide.html). Keep the server open while you play. Press Ctrl+C to stop it. Opening the HTML file directly from disk will fail.
 
-**Prefer Docker?** Run these from a clone, then use the same links.
+**Prefer Docker?** Clone the game and run these commands, then use the same links.
 
 ```sh
 git clone https://github.com/DarkStarStrix/the-ninth-bell.git
@@ -51,14 +53,14 @@ Choose **New game**. Tale offers a wider deflection window. Adventurer is the st
 | Equipment, Dragon Arms, journal, map | I, K, J, M |
 | Quick save, pause and manual saves | F5, Esc |
 
-**Your progress stays in this browser profile, on this site.** Use the same protocol, hostname and port when you return. F5 writes the rolling autosave. Use a manual slot before leaving. Clearing site data can erase your progress. There is no cloud save.
+**Your progress stays in this browser profile, on this site.** The public demo and a self-hosted copy have separate saves. Use the same protocol, hostname and port when you return. F5 writes the rolling autosave. Use a manual slot before leaving. Clearing site data can erase your progress.
 
 ## Beyond Wrenhollow
 
 ![The Wind Dragon Sedgewing in the High Boughs](public/assets/field/sedgewing.jpg)
 
 - Learn from six teachers, invest Dragon Points and press Seals into the Dragon Scroll.
-- Hunt the four elemental dragons, descend into the Drowned Choir and enter the Bell Foundry. The [dragon field notes](http://127.0.0.1:8080/four-fangs.html) contain encounter hints and spoilers.
+- Hunt the four elemental dragons, descend into the Drowned Choir and enter the Bell Foundry. The [dragon field notes](https://darkstarstrix.github.io/the-ninth-bell/four-fangs.html) contain encounter hints and spoilers.
 - Temper a blade up to +10. Return to a dragon's arena for a timed Bell Trial.
 - Discover two endings. After the credits, keep exploring or archive your character in a free slot and begin a harder Second Journey.
 
