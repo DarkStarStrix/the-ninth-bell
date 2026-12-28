@@ -1,5 +1,5 @@
 THE NINTH BELL  /  DRAGON ARMS
-Public playtest 1.0.0-alpha.1
+Public playtest 1.0.0-alpha.2
 
 Extract the entire ZIP first. Keep index.html and assets together.
 The game needs an HTTP server. Opening index.html as a file will fail.
