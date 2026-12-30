@@ -1,5 +1,6 @@
 THE NINTH BELL  /  DRAGON ARMS
-Public playtest 1.0.0-alpha.1
+Earlier source edition. For the full v1.0 campaign, visit
+https://github.com/DarkStarStrix/the-ninth-bell/releases/tag/v1.0
 
 Extract the entire ZIP first. Keep index.html and assets together.
 The game needs an HTTP server. Opening index.html as a file will fail.

@@ -1,6 +1,6 @@
 # Host The Ninth Bell
 
-[Back to the game](../README.md) · [Public playtest download](https://github.com/DarkStarStrix/the-ninth-bell/releases/download/v1.0.0-alpha.1/the-ninth-bell-web.zip)
+[Back to the game](../README.md) · [Download v1.0](https://github.com/DarkStarStrix/the-ninth-bell/releases/download/v1.0/the-ninth-bell-web.zip)
 
 The host sends files. The player's browser runs combat, physics, rendering and audio. A second player opening the same site gets a separate game on their device. There is no multiplayer server to configure.
 
@@ -8,11 +8,11 @@ The host sends files. The player's browser runs combat, physics, rendering and a
 
 | Starting point | What to serve |
 | --- | --- |
-| Playable ZIP | Extract it and serve the directory containing `index.html` |
-| Source checkout | Run `npm ci` and `npm run build` with Node.js 24 or 26, then serve only `dist/` |
-| Docker | Build the supplied image. Its final stage contains Nginx and the static site. It listens on port 8080. |
+| Playable ZIP (v1.0) | Extract it and serve the directory containing `index.html` |
+| Source checkout (earlier edition) | Run `npm ci` and `npm run build` with Node.js 24 or 26, then serve only `dist/` |
+| Docker (earlier edition) | Build the supplied image. Its final stage contains Nginx and the static site. It listens on port 8080. |
 
-To verify the playable ZIP on Linux, download [SHA256SUMS](https://github.com/DarkStarStrix/the-ninth-bell/releases/download/v1.0.0-alpha.1/SHA256SUMS) into the same directory and run `sha256sum -c SHA256SUMS`. On macOS use `shasum -a 256 -c SHA256SUMS`. In Windows PowerShell, compare `(Get-FileHash .\the-ninth-bell-web.zip -Algorithm SHA256).Hash` with the value in that file.
+To verify the playable ZIP on Linux, download [SHA256SUMS](https://github.com/DarkStarStrix/the-ninth-bell/releases/download/v1.0/SHA256SUMS) into the same directory and run `sha256sum -c SHA256SUMS`. On macOS use `shasum -a 256 -c SHA256SUMS`. In Windows PowerShell, compare `(Get-FileHash .\the-ninth-bell-web.zip -Algorithm SHA256).Hash` with the value in that file.
 
 ## Local play
 
@@ -25,7 +25,7 @@ In the directory with `index.html`, run one of these commands.
 
 Go to [http://127.0.0.1:8080/](http://127.0.0.1:8080/). The server listens on your own computer. Use Ctrl+C to stop it. Reuse this exact address to see the same saves.
 
-### Docker
+### Docker from source (earlier edition)
 
 Run from the root of the source checkout.
 
@@ -66,7 +66,7 @@ On a Linux build host lacking Chromium system libraries, install those prerequis
 npm run playtest -- "http://127.0.0.1:8080/?cool"
 ```
 
-The optional `npm run build:stream` precomputes terrain and map data using Playwright Chromium. It replaces `dist/` and adds a large binary to the download. Use the ordinary build for the public alpha. Run `node tools/check-stream.mjs` after a prepared build to test the cached, missing and corrupted data paths. Run `node tools/check-save-paths.mjs` against a built site to compare restored navigation with full regeneration.
+The optional `npm run build:stream` precomputes terrain and map data using Playwright Chromium. It replaces `dist/` and adds a large binary to the download. Use the ordinary build for static hosting. Run `node tools/check-stream.mjs` after a prepared build to test the cached, missing and corrupted data paths. Run `node tools/check-save-paths.mjs` against a built site to compare restored navigation with full regeneration.
 
 ## Troubleshooting
 
