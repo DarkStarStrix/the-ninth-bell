@@ -9,9 +9,56 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>The Ninth Bell</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%2315131f'/><path d='M16 5c5 0 6 5 6.500 11l3 6h-19l3-6C10 10 11 5 16 5zm-3 18h6a3 3 0 0 1-6 0z' fill='%23e0a24a'/></svg>">
-<style>html,body{background:#0c0a12;height:100%;margin:0;overflow:hidden}#view{width:100%;height:100%;display:block;position:fixed;inset:0}</style>
-  <script type="module" crossorigin src="./assets/index-CjIm1I5f.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-Drxd09S1.css">
+<style>html,body{background:#0c0a12;height:100%;margin:0;overflow:hidden}#view{width:100%;height:100%;display:block;position:fixed;inset:0}#arrival{z-index:1000;color:#f9e8c8;text-align:center;background:radial-gradient(at 50% 90%,#944936,#36243a 44%,#0b101f 89%);place-items:center;font-family:Georgia,serif;display:grid;position:fixed;inset:0;overflow:auto}#arrival .vista{pointer-events:none;width:100%;height:55%;position:absolute;inset:auto 0 0}#arrival .watch{text-shadow:0 2px 10px #100d19;justify-items:center;gap:clamp(8px,2.5vh,24px);padding:20px;display:grid;position:relative}#arrival h1{color:#fff1d6;font:500 clamp(32px,min(9.7vw,12vh),104px)/1 var(--disp,Georgia);letter-spacing:-.025em;margin:0}#arrival .seal{color:#ffda91;width:auto;height:clamp(58px,18vh,158px)}#arrival p{font:italic 17px/1.4 var(--body,Georgia);color:#ffeaca;max-width:31em;margin:0}#arrival .road{color:#eec590;text-transform:uppercase;letter-spacing:.29em;font:12px Georgia,serif}#arrival .meter{background:#ffddb133;width:min(72vw,320px);height:3px;margin-top:1vh}#arrival .meter i{background:#ffcf83;width:0;height:100%;transition:width .25s;display:block;box-shadow:0 0 10px #ffa75d}#arrival .swing{transform-origin:60px 23px;animation:3s ease-in-out infinite alternate ring}#arrival a{color:#fff1ce;border-bottom:1px solid #f7bb7b;margin:0 8px;padding:6px;text-decoration:none}@keyframes ring{0%{transform:rotate(-8deg)}to{transform:rotate(8deg)}}@media (prefers-reduced-motion:reduce){#arrival .swing{animation:none}#arrival .meter i{transition:none}}</style>
+  <script type="module" crossorigin src="./assets/index-DD9eeS0D.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-Db7-9KGG.css">
 </head>
-<body><canvas id="view"></canvas><div id="ui"></div></body>
+<body><canvas id="view"></canvas><div id="ui"></div>
+<section id="arrival" class="load" aria-label="Opening The Ninth Bell">
+  <svg class="vista" aria-hidden="true" viewBox="0 0 1440 380" preserveAspectRatio="none">
+    <path fill="#604051" d="M0 0 61 67 84 47 186 125 259 88 346 160 373 146 544 231 722 267 913 215 1086 122 1110 135 1215 54 1276 104 1377 25 1440 63V380H0Z"/>
+    <path fill="#382c40" d="M0 44 140 178 242 141 329 218 386 198 523 268 715 303 997 237 1136 171 1190 190 1357 86 1440 127V380H0Z"/>
+    <path fill="#221d30" d="m0 116 80 71 71 21 55-12 113 46 88 11 146 60 208 20 224-43 77-41 74-10v-47l10-22 9 22v30l16-5v-84l15-38 15 38v61l17-6v-28l10-24 10 24v19l97-17 115-66v284H0Z"/>
+    <path stroke="#ffc88c" stroke-width="3" d="M1186 147v11m0 11v6m-41 22v7m83-38v7"/>
+    <defs><path id="pine" d="m0 0-8 26 4-1-9 20 7-2-12 25h36L7 43l6 2-9-20 4 1z"/>
+    <g id="grove"><use href="#pine" y="21"/><use href="#pine" x="17"/><use href="#pine" x="38" y="9"/><use href="#pine" x="66" y="3"/><use href="#pine" x="83" y="18"/></g></defs>
+    <g fill="#101323"><use href="#grove" transform="translate(0 124) scale(2.4)"/><use href="#grove" transform="translate(219 213) scale(1.6)"/><use href="#grove" transform="translate(360 274)"/><use href="#grove" transform="translate(1030 275)"/><use href="#grove" transform="translate(1130 230) scale(1.4)"/><use href="#grove" transform="translate(1264 162) scale(2.2)"/>
+    <path d="M0 226Q230 256 398 326T942 347L1440 227V380H0Z"/></g>
+  </svg>
+  <div class="watch">
+    <svg class="seal" viewBox="0 0 120 120" fill="none" stroke="currentColor" aria-hidden="true">
+      <circle cx="60" cy="60" r="51" opacity=".4"/><circle cx="60" cy="60" r="55" stroke-dasharray="2 8" opacity=".75"/>
+      <path d="m60 1 5 9-5 9-5-9zM60 19v7M10 54l6 6-6 6-6-6zM110 54l6 6-6 6-6-6zM60 103l5 7-5 9-5-7z" fill="currentColor"/>
+      <g class="swing" stroke-width="2"><circle cx="60" cy="32" r="5"/><path d="M33 79Q42 74 42 55C42 30 78 30 78 55Q78 74 87 79V82H33Z"/>
+      <path d="M39 73H81M43 56H77M52 82Q60 99 68 82M42 60L60 73 78 60M60 38V73"/><path d="m60 48 7 8-7 9-7-9z" fill="currentColor"/></g>
+    </svg>
+    <div class="road">Kingdom of Adrath</div>
+    <h1>The Ninth Bell</h1>
+    <div class="meter" role="progressbar" aria-label="Loading game"><i></i></div>
+    <p role="status">Opening the road…</p>
+    <div id="retry" hidden><a href="">Try again</a><a href="?cool">Low graphics</a></div>
+    <noscript>Enable JavaScript to play.</noscript>
+  </div>
+</section>
+<script>
+  // The module can fail before the game has a chance to draw its own UI.
+  (() => {
+    const arrival = document.getElementById('arrival');
+    const cool = new URL(location.href);
+    cool.searchParams.set('cool','1');
+    arrival.querySelector('#retry a:last-child').href = cool.href;
+    function showFailure(message) {
+      arrival.querySelector('.meter').hidden = true;
+      arrival.querySelector('[role=status]').textContent = message;
+      arrival.querySelector('#retry').hidden = false;
+    }
+    function failed(e) {
+      if (e.target instanceof HTMLScriptElement && e.target.type === 'module')
+        showFailure('The game could not download. Check your connection and try again.');
+    }
+    window.addEventListener('error', failed, true);
+    window.addEventListener('load', () => window.removeEventListener('error', failed, true), {once:true});
+    arrival.addEventListener('boot-failed', () => showFailure('The game could not start. Check your connection and WebGL 2 support, or try low graphics.'));
+  })();
+</script></body>
 </html>
