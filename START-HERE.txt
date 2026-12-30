@@ -1,5 +1,5 @@
 THE NINTH BELL  /  DRAGON ARMS
-Public playtest 1.0.0-alpha.2
+Public playtest 1.0.0-alpha.3
 
 Extract the entire ZIP first. Keep index.html and assets together.
 The game needs an HTTP server. Opening index.html as a file will fail.
@@ -15,6 +15,18 @@ On Windows with the Python launcher, open PowerShell in this folder and run
 Open http://127.0.0.1:8080/ in a desktop browser with WebGL 2.
 For less heat, use http://127.0.0.1:8080/?cool
 For the field guide, use http://127.0.0.1:8080/guide.html
+
+New game starts the seven chapters of Adrath. Follow the gold diamond to
+Wrenhollow well. Press E and hold right mouse there when Maia asks.
+Returning players can use Continue or Load game. Outside combat, press
+Esc and choose Start Adrath or Follow Adrath. Before starting a new
+character, keep the old one in a manual slot with Esc > Save game.
+
+Move with WASD, sprint with Shift, interact with E and dodge with Ctrl.
+Left click to strike, right click to guard. J opens the journal, M the map.
+At two brass posts in the same region, use E to sign the coach roll.
+Dismount outside combat and use E again to ride to the next signed stop.
+Use gates to cross regions.
 
 Press Ctrl+C in the terminal to quit the server. Save first with Esc.
 Use the same browser profile and address next time to keep your saves.
